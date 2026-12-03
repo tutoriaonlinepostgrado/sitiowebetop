@@ -552,6 +552,15 @@ a { text-decoration: none; }
 @media(max-width:900px){.core-tools-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.core-tools-grid{grid-template-columns:1fr}.qa-selected-actions{width:100%}.qa-selected-btn{flex:1}}
 
+.zone-health{min-width:0}
+.pbi-summary{width:100%;height:190px;border:0;display:block;background:#fff}
+.student-report{margin-top:16px;border:1px solid var(--border);border-radius:var(--radius-md);overflow:hidden}
+.student-report summary{display:flex;align-items:center;gap:8px;padding:12px 15px;cursor:pointer;color:var(--brand);font-weight:700;background:var(--surface-subtle);list-style:none}
+.student-report summary::-webkit-details-marker{display:none}
+.student-report summary::after{content:'⌄';margin-left:auto;font-size:18px}
+.student-report[open] summary::after{content:'⌃'}
+.student-report[open] summary{border-bottom:1px solid var(--border)}
+.pbi-list{width:100%;height:clamp(450px,65vh,850px);border:0;display:block;background:white}
 </style>
 </head>
 <body>
@@ -641,13 +650,9 @@ a { text-decoration: none; }
       <div class="zone-health">
         <div class="health-top">
           <span class="health-label">Seguimiento Estudiantil</span>
-          <span style="font-size:10.5px;color:var(--ink-muted);font-weight:600">KPI V5</span>
+          <span style="font-size:10.5px;color:var(--ink-muted);font-weight:600">Power BI</span>
         </div>
-        <div class="kpi-inline-group" id="kpiPrimary"></div>
-        <div class="sem-compact-row">
-          <div class="sem-bar-mini" id="semBar"></div>
-          <div class="sem-legend-mini" id="semaphore"></div>
-        </div>
+        <iframe id="pbiStudentSummary" class="pbi-summary" title="Seguimiento estudiantil del NRC" allowfullscreen></iframe>
       </div>
     </div>
 
@@ -699,6 +704,10 @@ a { text-decoration: none; }
         </div>
 
         <div class="core-tools-grid" id="primaryToolsGrid"></div>
+        <details id="studentReport" class="student-report">
+          <summary><svg class="ic"><use href="#icon-users"/></svg><span id="studentReportLabel">Ver lista de estudiantes</span></summary>
+          <iframe id="pbiStudentList" class="pbi-list" title="Lista de estudiantes del NRC" allowfullscreen></iframe>
+        </details>
       </div>
 
       <!-- VISTA 2: CURSOS DEL INTAKE -->
@@ -1199,22 +1208,39 @@ function renderQaScreen(c) {
 
 function renderStages(c) { /* Sección Etapa actual retirada de la interfaz */ }
 
-function renderKpi(c) {
-  const kpis = [
-    ['Inscritos',c.total,''],
-    ['Activos',c.active,''],
-    ['Ingreso',c.entered,''],
-    ['Sin Ing.',c.no,c.no>0?'alert':'']
-  ];
-  $('kpiPrimary').innerHTML = kpis.map(([l, v, cl]) => `<div class="kpi-stat ${cl}"><strong>${v===null||v===undefined?'—':v}</strong><span>${l}</span></div>`).join('');
-
-  const present = Object.entries(semConfig).filter(([k]) => Number(c.colors[k]) > 0);
-  const sum = present.reduce((a, [k]) => a + Number(c.colors[k]), 0) || 1;
-  $('semBar').innerHTML = present.map(([k, [, col]]) => `<div style="width:${Math.round(c.colors[k]/sum*100)}%;background:${col}"></div>`).join('');
-  $('semaphore').innerHTML = present.map(([k, [lbl, col]]) => `
-    <span class="sem-dot-item"><span class="dot-sm" style="background:${col}"></span>${c.colors[k]} ${lbl}</span>
-  `).join('');
+// Power BI: inserción segura con autenticación institucional.
+const PBI_REPORT_ID = '66b1fc8c-00c8-44f3-b327-890f57f3c7b8';
+const PBI_GROUP_ID = '308deb6f-aa2f-4c21-b5fb-33b977c17e13';
+const PBI_NRC_FIELD = 'consolidado_estudiantes/NRC_COD_CAL';
+function studentReportUrl(page,c){
+  const nrc=String(c?.nrc||'').trim();
+  if(!nrc)return '';
+  const u=new URL('https://app.powerbi.com/reportEmbed');
+  u.searchParams.set('reportId',PBI_REPORT_ID);
+  u.searchParams.set('groupId',PBI_GROUP_ID);
+  u.searchParams.set('autoAuth','true');
+  u.searchParams.set('ctid','8fbed393-d03b-49f8-be79-cd5e1f590fb2');
+  u.searchParams.set('pageName',page);
+  u.searchParams.set('filter',PBI_NRC_FIELD+" eq '"+nrc.replace(/'/g,"''")+"'");
+  u.searchParams.set('navContentPaneEnabled','false');
+  u.searchParams.set('filterPaneEnabled','false');
+  return u.href;
 }
+function updateStudentFrame(id,page,c){
+  const frame=$(id),url=studentReportUrl(page,c);
+  if(!url){frame.removeAttribute('src');return;}
+  if(frame.getAttribute('src')!==url)frame.setAttribute('src',url);
+}
+function renderKpi(c){
+  updateStudentFrame('pbiStudentSummary','4a3046f9033c652229fd',c);
+  if($('studentReport').open)updateStudentFrame('pbiStudentList','255c88d86191d22dd1c3',c);
+  else $('pbiStudentList').removeAttribute('src');
+}
+$('studentReport').addEventListener('toggle',()=>{
+  const open=$('studentReport').open;
+  $('studentReportLabel').textContent=open?'Ocultar lista de estudiantes':'Ver lista de estudiantes';
+  if(open)updateStudentFrame('pbiStudentList','255c88d86191d22dd1c3',courses[activeIndex]);
+});
 
 function render() {
   const c = courses[activeIndex];
@@ -1281,7 +1307,7 @@ document.querySelector('.workspace-screen').addEventListener('click', e => {
   const card = e.target.closest('[data-select-course]');
   if (card) {
     activeIndex = Number(card.dataset.selectCourse);
-    viewStep = null; commStepOverride = null; $('dateEditorPanel').hidden = true;
+    viewStep = null; commStepOverride = null; if($('dateEditorPanel')) $('dateEditorPanel').hidden = true;
     render(); switchScreen('tools'); return;
   }
   const stBtn = e.target.closest('[data-comm-stage]');
