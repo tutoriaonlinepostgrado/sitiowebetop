@@ -1211,7 +1211,7 @@ function renderStages(c) { /* Sección Etapa actual retirada de la interfaz */ }
 // Power BI: inserción segura con autenticación institucional.
 const PBI_REPORT_ID = '66b1fc8c-00c8-44f3-b327-890f57f3c7b8';
 const PBI_GROUP_ID = '308deb6f-aa2f-4c21-b5fb-33b977c17e13';
-const PBI_NRC_FIELD = 'consolidado_estudiantes/NRC_COD_CAL';
+const PBI_NRC_FIELD = 'NRC_TUTOR_ACTUAL/NRC_COD_CAL';
 function studentReportUrl(page,c){
   const nrc=String(c?.nrc||'').trim();
   if(!nrc)return '';
