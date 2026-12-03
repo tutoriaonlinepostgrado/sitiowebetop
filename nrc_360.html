@@ -1221,9 +1221,17 @@ function studentReportUrl(page,c){
   u.searchParams.set('autoAuth','true');
   u.searchParams.set('ctid','8fbed393-d03b-49f8-be79-cd5e1f590fb2');
   u.searchParams.set('pageName',page);
-  u.searchParams.set('filter',PBI_NRC_FIELD+" eq '"+nrc.replace(/'/g,"''")+"'");
+  const value="'"+nrc.replace(/'/g,"''")+"'";
+  const filters=[PBI_NRC_FIELD+" eq "+value];
   u.searchParams.set('navContentPaneEnabled','false');
   u.searchParams.set('filterPaneEnabled','false');
+  if(page==='255c88d86191d22dd1c3'){
+    // La medida HTML de nómina puede requerir un filtro directo en la tabla de estudiantes.
+    filters.push("consolidado_esudiantes/NRC_COD_CAL eq "+value);
+    u.searchParams.set('pageView','fitToWidth');
+    return u.href+'&filter='+encodeURIComponent(filters.join(' and '));
+  }
+  u.searchParams.set('filter',filters[0]);
   return u.href;
 }
 function updateStudentFrame(id,page,c){
