@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tu Wrapped ETOP 2026 · BARBARA ROJAS</title>
+<style>
+  :root {
+    --accent: #facc15;
+    --bg: #090b10;
+    --text: #ffffff;
+    --muted: #a1a1aa;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+  body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 14px; overflow-x: hidden; }
+  .phone-frame { width: 100%; max-width: 540px; min-height: 700px; border-radius: 28px; position: relative; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,0.75); border: 1px solid rgba(255,255,255,0.12); display: flex; flex-direction: column; justify-content: space-between; background: radial-gradient(circle at top right, #3d3112, #0d111a 65%); }
+  .splash { position: absolute; inset: 0; background: radial-gradient(circle at center, #182236 0%, #090b10 80%); z-index: 40; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 32px; transition: opacity 0.45s ease; }
+  .splash.hidden { opacity: 0; pointer-events: none; }
+  .pulse-ring { width: 92px; height: 92px; border-radius: 50%; background: var(--accent); color: #000; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; margin-bottom: 24px; cursor: pointer; animation: pulse 1.8s infinite; border: none; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(255,255,255,0.45); } 70% { box-shadow: 0 0 0 22px rgba(255,255,255,0); } 100% { box-shadow: 0 0 0 0 rgba(255,255,255,0); } }
+  .story-bars { display: flex; gap: 5px; padding: 16px 20px 6px; z-index: 10; }
+  .s-bar { flex: 1; height: 4px; background: rgba(255,255,255,0.22); border-radius: 4px; cursor: pointer; overflow: hidden; }
+  .s-fill { height: 100%; width: 0%; background: var(--accent); border-radius: 4px; }
+  .s-bar.done .s-fill { width: 100% !important; transition: none !important; }
+  .top-meta { display: flex; justify-content: space-between; align-items: center; padding: 4px 20px 10px; font-size: 0.76rem; font-weight: 800; letter-spacing: 0.8px; color: rgba(255,255,255,0.8); z-index: 10; gap: 8px; }
+  .audio-controls { display: flex; gap: 6px; }
+  .icon-btn { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.18); color: #fff; padding: 5px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 800; cursor: pointer; }
+  .icon-btn:hover { background: rgba(255,255,255,0.24); }
+  .slide { display: none; flex: 1; padding: 12px 26px 18px; flex-direction: column; justify-content: space-between; animation: popIn 0.4s cubic-bezier(0.16, 1, 0.3, 1); z-index: 5; }
+  .slide.active { display: flex; }
+  @keyframes popIn { from { opacity: 0; transform: scale(0.97) translateY(8px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+  .kicker { font-size: 0.76rem; font-weight: 900; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+  h1 { font-size: clamp(1.55rem, 4.8vw, 2.15rem); font-weight: 900; line-height: 1.12; margin-bottom: 10px; }
+  .lead { font-size: 0.94rem; color: #e4e4e7; line-height: 1.45; }
+  .big-hero { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 22px; padding: 20px; margin: 12px 0; text-align: center; }
+  .hero-num { font-size: 3.2rem; font-weight: 900; color: var(--accent); line-height: 1; letter-spacing: -1px; }
+  .hero-lbl { font-size: 0.92rem; font-weight: 700; color: #fff; margin-top: 6px; }
+  .hero-fun { font-size: 0.84rem; color: #d4d4d8; margin-top: 10px; background: rgba(0,0,0,0.35); padding: 8px 12px; border-radius: 12px; line-height: 1.4; }
+  .mini-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
+  .mini-card { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.09); border-radius: 16px; padding: 14px; }
+  .mini-val { font-size: 1.65rem; font-weight: 900; color: #fff; }
+  .mini-lbl { font-size: 0.77rem; color: var(--muted); font-weight: 600; margin-top: 4px; }
+  .yoy-row { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 10px 13px; margin-bottom: 9px; }
+  .yoy-head { display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; font-weight: 800; margin-bottom: 6px; }
+  .yoy-tag { font-size: 0.7rem; padding: 2px 8px; border-radius: 999px; font-weight: 900; }
+  .yoy-tag.pos { background: rgba(30,215,96,0.2); color: #4ade80; }
+  .yoy-tag.neu { background: rgba(255,255,255,0.12); color: #e4e4e7; }
+  .yoy-line { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+  .yr { font-size: 0.68rem; font-weight: 800; color: var(--muted); width: 32px; }
+  .y-track { flex: 1; height: 7px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden; }
+  .y-fill { height: 100%; border-radius: 4px; }
+  .y25 { background: rgba(255,255,255,0.38); }
+  .y26 { background: var(--accent); }
+  .yv { font-size: 0.75rem; font-weight: 800; width: 48px; text-align: right; }
+  .bars-chart { display: flex; align-items: flex-end; gap: 5px; height: 155px; margin: 14px 0 8px; padding-top: 18px; }
+  .b-col { flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; }
+  .b-fill { width: 100%; background: rgba(255,255,255,0.28); border-radius: 6px 6px 2px 2px; }
+  .b-fill.peak { background: var(--accent); box-shadow: 0 0 14px var(--accent); }
+  .b-val { font-size: 0.64rem; font-weight: 800; margin-bottom: 3px; color: #f4f4f5; }
+  .b-lbl { font-size: 0.68rem; color: var(--muted); margin-top: 5px; font-weight: 700; }
+  .track-card { display: flex; align-items: center; gap: 12px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.09); padding: 12px 14px; border-radius: 16px; margin-bottom: 10px; }
+  .track-rank { font-size: 1.4rem; }
+  .track-info { flex: 1; min-width: 0; }
+  .track-name { font-size: 0.82rem; font-weight: 800; color: #fff; line-height: 1.25; margin-bottom: 6px; }
+  .track-bar-bg { width: 100%; height: 6px; background: rgba(255,255,255,0.12); border-radius: 4px; overflow: hidden; }
+  .track-bar-fill { height: 100%; border-radius: 4px; }
+  .track-stat { font-size: 0.82rem; font-weight: 800; text-align: right; color: var(--accent); white-space: nowrap; }
+  .track-stat span { font-size: 0.72rem; color: var(--muted); font-weight: 600; }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .pill { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); padding: 6px 12px; border-radius: 999px; font-size: 0.78rem; }
+  .archetype-box { background: linear-gradient(135deg, rgba(255,255,255,0.11), rgba(255,255,255,0.03)); border: 1.5px solid var(--accent); border-radius: 20px; padding: 15px; margin-top: 10px; }
+  .arch-badge { display: inline-block; background: var(--accent); color: #000; font-weight: 900; font-size: 0.73rem; padding: 4px 10px; border-radius: 999px; margin-bottom: 8px; }
+  .share-card { background: linear-gradient(145deg, #131826, #0b0e17); border: 2px solid var(--accent); border-radius: 22px; padding: 18px; box-shadow: 0 15px 35px rgba(0,0,0,0.5); }
+  .controls { display: flex; justify-content: space-between; align-items: center; padding: 12px 22px 20px; z-index: 10; gap: 10px; }
+  button.nav { background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.15); padding: 11px 18px; border-radius: 14px; font-weight: 800; cursor: pointer; font-size: 0.88rem; }
+  button.nav:hover { background: rgba(255,255,255,0.2); }
+  button.nav.primary { background: var(--accent); color: #000; border: none; flex: 1; }
+  canvas#confetti { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 50; }
+  @media print {
+    body { background: #fff; color: #000; }
+    .controls, .story-bars, .splash, .audio-controls { display: none !important; }
+    .phone-frame { box-shadow: none; border: 2px solid #000; background: #111 !important; color: #fff !important; }
+  }
+
+.note{font-size:.74rem;color:#c4c4cc;line-height:1.45;margin-top:8px}.slide{gap:8px}.comparison-bars{margin:4px 0}.yoy-row{padding:10px 13px;margin-bottom:8px}.yv{width:60px}.yoy-head{gap:8px}.top-meta span{max-width:55%}.b-col{min-width:0}.b-val{font-size:clamp(.43rem,1.65vw,.64rem)}@media(max-width:390px){.slide{padding:12px 16px}.top-meta{padding:4px 14px}.mini-val{font-size:1.45rem}.icon-btn{padding:5px 7px}.yv{width:49px}}@media print{*{print-color-adjust:exact;-webkit-print-color-adjust:exact}#confetti{display:none}.phone-frame{min-height:0}}</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+
+<div class="phone-frame">
+  <div class="splash" id="splashScreen">
+    <div style="font-size:0.8rem;font-weight:900;letter-spacing:2.5px;color:var(--accent);margin-bottom:12px;">UNAB ONLINE · ETOP 2026</div>
+    <h1 style="margin-bottom:10px;">Hola, Barbara</h1>
+    <p style="color:#d4d4d8;font-size:0.95rem;max-width:340px;margin-bottom:28px;line-height:1.5;">Tu recorrido personal: 2025 completo frente a 2026 hasta el 11 de diciembre. Datos depurados por matrícula.</p>
+    <button class="pulse-ring" onclick="startExperience()" title="Iniciar con música">▶</button>
+    <div style="font-size:0.8rem;color:#9ca3af;font-weight:700;">Toca Play para iniciar con música y avance automático</div>
+  <button class="icon-btn" style="margin-top:16px" onclick="startExperience();toggleAutoPlay()">Ver a mi ritmo · sin música</button></div>
+
+  <div>
+    <div class="story-bars" id="storyBars"></div>
+    <div class="top-meta">
+      <span>BARBARA ROJAS</span>
+      <div class="audio-controls">
+        <button class="icon-btn" id="pauseBtn" onclick="toggleAutoPlay()">⏸ Pausar</button>
+        <button class="icon-btn" id="muteBtn" onclick="toggleMute()">🔊 Música</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 1: BIENVENIDA -->
+  <div class="slide active" id="s-0"><div><div class="kicker">EDICIÓN PERSONALIZADA · 2026</div><h1>¡Hola, Barbara! Este fue tu año en ETOP.</h1><p class="lead">Cada curso representa una comunidad y cada matrícula, una historia. Descubre las cifras de tu año.</p></div><div class="big-hero"><div class="hero-num">2.757</div><div class="hero-lbl">Matrículas con seguimiento en tu cartera</div><div class="hero-fun">🚌 <strong>586 estudiantes únicos</strong>, el equivalente a 14 buses de 45 asientos (aprox.).</div></div><div class="mini-grid"><div class="mini-card"><div class="mini-val" style="color:var(--accent)">117</div><div class="mini-lbl">NRC iniciados en tu cartera</div></div><div class="mini-card"><div class="mini-val" style="color:var(--text)">95</div><div class="mini-lbl">NRC con QA2 registrado a tu nombre</div></div></div><p class="note">Corte de cursos iniciados: 01 ene – 11 dic 2026.</p><p class="note">Estudiantes únicos: 546 en 2025 → 586 en 2026 (+7,3%).</p></div><!-- SLIDE 2: EVOLUCIÓN 2025 vs 2026 -->
+  <div class="slide" id="s-1"><div><div class="kicker">2025 VS. 2026 · TU EVOLUCIÓN</div><h1>📈 -6,0% en matrículas</h1><p class="lead">De 2.932 a 2.757 matrículas. 2025 completo (01/01–31/12) frente a 2026 hasta el 11/12.</p></div><div class="comparison-bars"><div class="yoy-row"><div class="yoy-head"><span>Matrículas</span><span class="yoy-tag neu">-6,0%</span></div><div class="yoy-bars"><div class="yoy-line"><span class="yr">2025</span><div class="y-track"><div class="y-fill y25" style="width:100.00%"></div></div><span class="yv" style="">2.932</span></div><div class="yoy-line"><span class="yr">2026</span><div class="y-track"><div class="y-fill y26" style="width:94.03%"></div></div><span class="yv" style="color:var(--accent)">2.757</span></div></div></div><div class="yoy-row"><div class="yoy-head"><span>NRC con matrícula</span><span class="yoy-tag neu">-5,9%</span></div><div class="yoy-bars"><div class="yoy-line"><span class="yr">2025</span><div class="y-track"><div class="y-fill y25" style="width:100.00%"></div></div><span class="yv" style="">119</span></div><div class="yoy-line"><span class="yr">2026</span><div class="y-track"><div class="y-fill y26" style="width:94.12%"></div></div><span class="yv" style="color:var(--accent)">112</span></div></div></div><div class="yoy-row"><div class="yoy-head"><span>Semáforo verde</span><span class="yoy-tag pos">+1,1 pp</span></div><div class="yoy-bars"><div class="yoy-line"><span class="yr">2025</span><div class="y-track"><div class="y-fill y25" style="width:91.70%"></div></div><span class="yv" style="">91,7%</span></div><div class="yoy-line"><span class="yr">2026</span><div class="y-track"><div class="y-fill y26" style="width:92.90%"></div></div><span class="yv" style="color:var(--accent)">92,9%</span></div></div></div><div class="yoy-row"><div class="yoy-head"><span>Matrículas con observación</span><span class="yoy-tag pos">+32,5%</span></div><div class="yoy-bars"><div class="yoy-line"><span class="yr">2025</span><div class="y-track"><div class="y-fill y25" style="width:75.47%"></div></div><span class="yv" style="">680</span></div><div class="yoy-line"><span class="yr">2026</span><div class="y-track"><div class="y-fill y26" style="width:100.00%"></div></div><span class="yv" style="color:var(--accent)">901</span></div></div></div></div><p class="note">Comparación de carteras, no evaluación del desempeño. El semáforo es una fotografía del registro.</p></div><!-- SLIDE 3: PULSO MENSUAL -->
+  <div class="slide" id="s-2"><div><div class="kicker">TU RITMO EN 2026</div><h1>En agosto activaste el Modo Turbo.</h1><p class="lead"><strong>378 matrículas</strong> corresponden a cursos iniciados ese mes, tu mayor volumen de la temporada.</p></div><div class="bars-chart" id="chartBars"></div><div class="archetype-box"><div class="arch-badge">⚡ TU PULSO ACADÉMICO</div><div style="font-weight:900;font-size:1.05rem">De enero a diciembre</div><div class="lead">17 NRC en tu mes de mayor cantidad de inicios. 901 matrículas con observación registrada durante la cohorte anual.</div></div><p class="note">Distribución por fecha de inicio del curso, no por fecha de gestión. Diciembre es parcial.</p></div><!-- SLIDE 4: SOUNDTRACK ACADÉMICO -->
+  <div class="slide" id="s-3"><div><div class="kicker">TU SOUNDTRACK ACADÉMICO</div><h1>Tus programas protagonistas.</h1><p class="lead">Estos son los programas con más cursos iniciados en tu cartera.</p></div><div><div class="track-card"><div class="track-rank">🥇</div><div class="track-info"><div class="track-name">MAGISTER EN GESTIÓN PEDAGÓGICA-CURRICULAR Y PROYECTOS EDUCATIVOS (MGPC)</div><div class="track-bar-bg"><div class="track-bar-fill" style="width:46.2%;background:var(--accent)"></div></div></div><div class="track-stat">54 NRC<br><span>46,2%</span></div></div><div class="track-card"><div class="track-rank">🥈</div><div class="track-info"><div class="track-name">Magíster en Marketing e Inteligencia de Mercados</div><div class="track-bar-bg"><div class="track-bar-fill" style="width:23.1%;background:var(--accent)"></div></div></div><div class="track-stat">27 NRC<br><span>23,1%</span></div></div><div class="track-card"><div class="track-rank">🥉</div><div class="track-info"><div class="track-name">MAGÍSTER EN GESTIÓN Y ADMINISTRACIÓN PÚBLICA</div><div class="track-bar-bg"><div class="track-bar-fill" style="width:17.9%;background:var(--accent)"></div></div></div><div class="track-stat">21 NRC<br><span>17,9%</span></div></div></div><div class="pills"><span class="pill">FEDU_INNOVADO · <strong>54</strong></span><span class="pill">ECOM_INNOVADO · <strong>42</strong></span><span class="pill">ESCUELA DE GOBIERNO · <strong>21</strong></span></div><p class="note">0 NRC sin programa informado.</p></div><!-- SLIDE 5: SEMÁFORO -->
+  <div class="slide" id="s-4"><div><div class="kicker">EL EFECTO SEMÁFORO</div><h1>Mirando el rumbo de tus estudiantes.</h1><p class="lead">El semáforo sintetiza el estado registrado en tu cartera; no equivale a una tasa de retención.</p></div><div class="big-hero"><div class="hero-num">92,9%</div><div class="hero-lbl">Matrículas en semáforo verde</div><div class="hero-fun">🟢 91,7% en 2025 · Cambio: +1,1 pp.</div></div><div class="mini-grid"><div class="mini-card"><div class="mini-val" style="color:var(--accent)">2.560</div><div class="mini-lbl">Matrículas en verde</div></div><div class="mini-card"><div class="mini-val" style="color:var(--text)">901</div><div class="mini-lbl">Matrículas con observaciones</div></div><div class="mini-card"><div class="mini-val" style="color:var(--text)">93,8%</div><div class="mini-lbl">Ingreso SI entre registros SI/NO</div></div><div class="mini-card"><div class="mini-val" style="color:var(--text)">93,1%</div><div class="mini-lbl">Cobertura de registro SI/NO</div></div></div><p class="note">2.406 ingresos marcados SI de 2.566 con respuesta SI/NO. El resto no se interpreta como NO.</p><p class="note">Ingreso confirmado entre SI/NO: 94,8% en 2025 → 93,8% en 2026 (-1,0 pp).</p></div><!-- SLIDE 6: QA2 -->
+  <div class="slide" id="s-5"><div><div class="kicker">CALIDAD EN AULA · QA2</div><h1>Tu radar de calidad está encendido.</h1><p class="lead">95 NRC con una revisión QA2 registrada a tu nombre en 2026, frente a 96 en 2025.</p></div><div class="mini-grid"><div class="mini-card"><div class="mini-val" style="color:#f43f5e">93</div><div class="mini-lbl">Incidencias QA2 (84 en 2025)</div></div><div class="mini-card"><div class="mini-val" style="color:var(--accent)">89</div><div class="mini-lbl">Corregidas (79 en 2025)</div></div><div class="mini-card"><div class="mini-val" style="color:var(--text)">2</div><div class="mini-lbl">Derivadas</div></div><div class="mini-card"><div class="mini-val" style="color:var(--text)">2</div><div class="mini-lbl">Pendientes</div></div></div><div class="archetype-box"><div class="arch-badge">👾 TU PRINCIPAL DESAFÍO</div><div style="font-weight:900;font-size:1.15rem">CONTENIDO</div><p class="lead">39 incidencias de esta categoría. Tu aporte: hacer visible lo que necesita atención.</p></div><p class="note">Otros estados: 0. Corrección registrada no implica que la ejecutara personalmente el tutor.</p></div><!-- SLIDE 7: TARJETA OFICIAL -->
+  <div class="slide" id="s-6"><div><div class="kicker">TU TARJETA OFICIAL · 2026</div><h1>¡Gracias por tu aporte, Barbara!</h1><p class="lead">Un año de comunidades, acompañamiento y calidad académica.</p></div><div class="share-card"><div class="kicker">UNAB ONLINE · ETOP</div><h2>BARBARA ROJAS</h2><div class="mini-grid"><div class="mini-card"><div class="mini-val" style="color:var(--accent)">2.757</div><div class="mini-lbl">Matrículas</div></div><div class="mini-card"><div class="mini-val" style="color:var(--text)">586</div><div class="mini-lbl">Estudiantes únicos</div></div><div class="mini-card"><div class="mini-val" style="color:var(--text)">117</div><div class="mini-lbl">NRC iniciados</div></div><div class="mini-card"><div class="mini-val" style="color:var(--text)">92,9%</div><div class="mini-lbl">Semáforo verde</div></div><div class="mini-card"><div class="mini-val" style="color:var(--text)">95</div><div class="mini-lbl">NRC con QA2</div></div><div class="mini-card"><div class="mini-val" style="color:var(--text)">-6,0%</div><div class="mini-lbl">Matrículas vs. 2025</div></div></div><p class="note">⭐ Programa #1: MAGISTER EN GESTIÓN PEDAGÓGICA-CURRICULAR Y PROYECTOS EDUCATIVOS (MGPC)<br>🔥 Mes peak: Agosto · 378 matrículas</p></div><p class="note">Coordinación Online de Postgrado · Vicerrectoría de Transformación Digital · Corte 11/12/2026</p></div><div class="controls">
+    <button class="nav" onclick="prev()">← Anterior</button>
+    <button class="nav primary" id="nextBtn" onclick="next()">Siguiente →</button>
+  </div>
+</div>
+
+<script>
+
+const SynthMusic = (() => {
+  let ctx = null, masterGain = null, timer = null, step = 0, isPlaying = false, isMuted = false;
+  const chords = [
+    [174.61, 220.00, 261.63, 329.63],
+    [196.00, 246.94, 293.66, 329.63],
+    [164.81, 196.00, 246.94, 293.66],
+    [220.00, 261.63, 329.63, 392.00]
+  ];
+  const arp = [
+    523.25, 659.25, 783.99, 659.25, 587.33, 659.25, 783.99, 880.00,
+    587.33, 783.99, 880.00, 783.99, 659.25, 783.99, 987.77, 783.99,
+    493.88, 659.25, 783.99, 659.25, 587.33, 659.25, 783.99, 659.25,
+    523.25, 659.25, 880.00, 783.99, 659.25, 587.33, 523.25, 659.25
+  ];
+  const bass = [87.31, 98.00, 82.41, 110.00];
+
+  function init() {
+    if (!ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      ctx = new AC();
+      masterGain = ctx.createGain();
+      masterGain.gain.value = isMuted ? 0 : 0.24;
+      masterGain.connect(ctx.destination);
+    }
+    if (ctx.state === 'suspended') ctx.resume();
+  }
+
+  function playNote(freq, dur, type, vol, time, filterFreq = 1800) {
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    const filt = ctx.createBiquadFilter();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, time);
+    filt.type = 'lowpass';
+    filt.frequency.setValueAtTime(filterFreq, time);
+    gain.gain.setValueAtTime(0.001, time);
+    gain.gain.exponentialRampToValueAtTime(vol, time + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.001, time + dur);
+    osc.connect(filt);
+    filt.connect(gain);
+    gain.connect(masterGain);
+    osc.start(time);
+    osc.stop(time + dur + 0.02);
+  }
+
+  function playKick(time) {
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.frequency.setValueAtTime(135, time);
+    osc.frequency.exponentialRampToValueAtTime(42, time + 0.11);
+    gain.gain.setValueAtTime(0.45, time);
+    gain.gain.exponentialRampToValueAtTime(0.001, time + 0.16);
+    osc.connect(gain);
+    gain.connect(masterGain);
+    osc.start(time);
+    osc.stop(time + 0.17);
+  }
+
+  function playHat(time, accent) {
+    const bufferSize = ctx.sampleRate * 0.04;
+    const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+    const noise = ctx.createBufferSource();
+    noise.buffer = buffer;
+    const hp = ctx.createBiquadFilter();
+    hp.type = 'highpass';
+    hp.frequency.value = 7500;
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(accent ? 0.07 : 0.03, time);
+    gain.gain.exponentialRampToValueAtTime(0.001, time + 0.04);
+    noise.connect(hp);
+    hp.connect(gain);
+    gain.connect(masterGain);
+    noise.start(time);
+  }
+
+  function tick() {
+    if (!isPlaying || !ctx) return;
+    const now = ctx.currentTime;
+    const bar = Math.floor(step / 8) % 4;
+    const beatInBar = step % 8;
+    if (beatInBar === 0) chords[bar].forEach(f => playNote(f, 1.9, 'triangle', 0.09, now, 1100));
+    if (beatInBar === 0 || beatInBar === 3 || beatInBar === 6) playNote(bass[bar], 0.35, 'sine', 0.28, now, 400);
+    if (beatInBar === 0 || beatInBar === 4) playKick(now);
+    if (beatInBar % 2 === 1) playHat(now, beatInBar === 3 || beatInBar === 7);
+    playNote(arp[step % arp.length], 0.22, 'sine', 0.11, now, 2600);
+    step++;
+  }
+
+  return {
+    start() {
+      init();
+      if (isPlaying) return;
+      isPlaying = true;
+      tick();
+      timer = setInterval(tick, 260);
+    },
+    stop() {
+      isPlaying = false;
+      if (timer) { clearInterval(timer); timer = null; }
+    },
+    toggleMute() {
+      isMuted = !isMuted;
+      if (masterGain && ctx) masterGain.gain.setTargetAtTime(isMuted ? 0 : 0.24, ctx.currentTime, 0.05);
+      return isMuted;
+    }
+  };
+})();
+
+
+const MENSUAL = [34, 0, 345, 173, 338, 337, 239, 378, 275, 304, 303, 31];
+const MESES = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+const SLIDE_DURATION = 15000;
+let idx = 0;
+const total = 7;
+let autoPlaying = false;
+let slideTimer = null;
+
+function fmtNum(n) { return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
+
+function renderBars() {
+  const el = document.getElementById('chartBars');
+  const maxV = Math.max(...MENSUAL, 1);
+  el.innerHTML = MENSUAL.map((v, i) => {
+    const h = Math.max(Math.round((v / maxV) * 100), 4);
+    const pk = v === maxV && v > 0 ? 'peak' : '';
+    return `<div class="b-col"><div class="b-val">${v > 0 ? fmtNum(v) : ''}</div><div class="b-fill ${pk}" style="height:${h}%"></div><div class="b-lbl">${MESES[i]}</div></div>`;
+  }).join('');
+}
+
+function buildStoryBars() {
+  const sb = document.getElementById('storyBars');
+  sb.innerHTML = '';
+  for(let i=0; i<total; i++) {
+    const d = document.createElement('div');
+    d.className = 's-bar';
+    d.onclick = () => go(i);
+    d.innerHTML = '<div class="s-fill" id="sfill-' + i + '"></div>';
+    sb.appendChild(d);
+  }
+}
+
+function startSlideTimer() {
+  clearTimeout(slideTimer);
+  for(let i=0; i<total; i++) {
+    const bar = document.getElementById('storyBars').children[i];
+    const fill = document.getElementById('sfill-' + i);
+    bar.classList.toggle('done', i < idx);
+    fill.style.transition = 'none';
+    fill.style.width = i < idx ? '100%' : '0%';
+  }
+  const activeFill = document.getElementById('sfill-' + idx);
+  if (autoPlaying && idx < total - 1) {
+    void activeFill.offsetWidth;
+    activeFill.style.transition = `width ${SLIDE_DURATION}ms linear`;
+    activeFill.style.width = '100%';
+    slideTimer = setTimeout(() => { if (idx < total - 1) go(idx + 1); }, SLIDE_DURATION);
+  } else {
+    activeFill.style.width = '100%';
+  }
+}
+
+function updateUI() {
+  document.querySelectorAll('.slide').forEach((s, i) => s.classList.toggle('active', i === idx));
+  const btn = document.getElementById('nextBtn');
+  if (idx === total - 1) {
+    btn.textContent = '🖨️ Guardar / Imprimir Tarjeta';
+    btn.onclick = () => window.print();
+    launchConfetti();
+    autoPlaying = false; SynthMusic.stop(); document.getElementById('pauseBtn').textContent='▶ Reanudar';
+  } else {
+    btn.textContent = 'Siguiente →';
+    btn.onclick = next;
+  }
+  startSlideTimer();
+}
+
+function startExperience() {
+  document.getElementById('splashScreen').classList.add('hidden');
+  autoPlaying = true;
+  SynthMusic.start();
+  updateUI();
+  launchConfetti();
+}
+
+function toggleAutoPlay() {
+  autoPlaying = !autoPlaying;
+  document.getElementById('pauseBtn').textContent = autoPlaying ? '⏸ Pausar' : '▶ Reanudar';
+  if (autoPlaying) {
+    SynthMusic.start();
+    if (idx === total - 1) idx = 0;
+  } else {
+    SynthMusic.stop();
+  }
+  updateUI();
+}
+
+function toggleMute() {
+  const muted = SynthMusic.toggleMute();
+  document.getElementById('muteBtn').textContent = muted ? '🔇 Silencio' : '🔊 Música';
+}
+
+function go(n) { idx = (n + total) % total; updateUI(); }
+function next() { if (idx < total - 1) go(idx + 1); else go(0); }
+function prev() { if (idx > 0) go(idx - 1); }
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight') next();
+  if (e.key === 'ArrowLeft') prev();
+  if (e.code === 'Space') { e.preventDefault(); toggleAutoPlay(); }
+});
+
+function launchConfetti() {
+  const c = document.getElementById('confetti');
+  const ctx = c.getContext('2d');
+  c.width = window.innerWidth; c.height = window.innerHeight;
+  const pieces = Array.from({length: 70}, () => ({
+    x: Math.random() * c.width, y: Math.random() * -c.height,
+    r: Math.random() * 6 + 3, dy: Math.random() * 3 + 2,
+    color: ['#facc15', '#ffffff', '#facc15', '#38bdf8', '#f472b6'][Math.floor(Math.random()*5)]
+  }));
+  let frame = 0;
+  function draw() {
+    ctx.clearRect(0, 0, c.width, c.height);
+    pieces.forEach(p => { p.y += p.dy; ctx.fillStyle = p.color; ctx.fillRect(p.x, p.y, p.r, p.r * 1.4); });
+    if (++frame < 120) requestAnimationFrame(draw);
+    else ctx.clearRect(0, 0, c.width, c.height);
+  }
+  draw();
+}
+
+renderBars();
+buildStoryBars();
+</script>
+<script>
+(()=>{'use strict';
+const n=new URLSearchParams(location.hash.slice(1)).get('etopWrapped');if(!n||window.parent===window)return;
+const campaign='etop_wrapped_2026_v3_full';const emit=(type,index)=>parent.postMessage({campaign,nonce:n,type,index},'*');
+const seen=new Set();let active=-1,timer=null;
+function check(){let all=[...document.querySelectorAll('.slide')];let x=all.findIndex(s=>s.classList.contains('active'));
+const splash=document.getElementById('splashScreen');if(splash&&!splash.classList.contains('hidden'))x=-1;
+if(x===active)return;active=x;clearTimeout(timer);if(x<0||seen.has(x))return;
+timer=setTimeout(()=>{if(active===x){seen.add(x);emit('visited',x)}},1100)}
+const observer=new MutationObserver(check);document.querySelectorAll('.slide,#splashScreen').forEach(el=>observer.observe(el,{attributes:true,attributeFilter:['class']}));
+emit('ready');check();
+})();
+</script></body>
+</html>
