@@ -15,8 +15,9 @@ style.textContent=`
 #etopWrappedDialog{position:fixed;inset:0;margin:auto;border:1px solid #7853b5;border-radius:24px;padding:0;max-width:calc(100vw - 24px);max-height:calc(100dvh - 22px);width:min(550px,calc(100vw - 24px));background:#100d1c;color:white;box-shadow:0 22px 85px #000a;font-family:Segoe UI,system-ui,sans-serif;overflow:hidden;z-index:2147483000}
 #etopWrappedDialog::backdrop{background:rgba(4,8,20,.76);backdrop-filter:blur(4px)}
 #etopWrappedDialog[open]{display:flex;flex-direction:column}
-#etopWrappedDialog.ew-wide{width:min(1240px,calc(100vw - 24px))}
-#etopWrappedDialog .ew-head{padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #ffffff18}
+#etopWrappedDialog.ew-viewing{width:min(1160px,calc(100vw - 20px));height:calc(100dvh - 20px);max-height:calc(100dvh - 20px)}
+#etopWrappedDialog.ew-viewing.ew-wide{width:min(1720px,calc(100vw - 20px))}
+#etopWrappedDialog .ew-head{padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #ffffff18;flex:0 0 auto}
 #etopWrappedDialog .ew-brand{color:#d8b4fe;font-weight:900;font-size:12px;letter-spacing:1.6px}
 #etopWrappedDialog .ew-count{color:#d4c4ee;font-size:12px;font-weight:700;text-align:right}
 #etopWrappedDialog .ew-launch{padding:24px 28px 30px;text-align:center;background:radial-gradient(ellipse at 70% 10%,#51237a,#171126 70%);overflow:auto}
@@ -29,19 +30,19 @@ style.textContent=`
 #etopWrappedDialog .ew-primary:disabled{opacity:.5;cursor:not-allowed}
 #etopWrappedDialog .ew-muted{background:#ffffff15;border:1px solid #ffffff20;color:white}
 #etopWrappedDialog .ew-launch .ew-primary{width:100%;margin:18px 0 7px;padding:13px}
-#etopWrappedDialog .ew-viewport{display:none;position:relative;flex:1;min-height:0;background:#090b10}
+#etopWrappedDialog .ew-viewport{display:none;position:relative;flex:1 1 0;min-height:0;min-width:0;background:#090b10}
 #etopWrappedDialog.ew-viewing .ew-launch{display:none}
-#etopWrappedDialog.ew-viewing .ew-viewport{display:block;height:min(76dvh,780px)}
-#etopWrappedDialog iframe{display:block;width:100%;height:100%;border:0;background:#090b10}
+#etopWrappedDialog.ew-viewing .ew-viewport{display:block;height:auto;min-height:0}
+#etopWrappedDialog iframe{position:absolute;inset:0;display:block;width:100%;height:100%;border:0;background:#090b10}
 #etopWrappedDialog.ew-viewing .ew-foot{display:flex}
-#etopWrappedDialog .ew-foot{display:none;align-items:center;justify-content:space-between;gap:8px;padding:11px 15px;border-top:1px solid #ffffff18}
+#etopWrappedDialog .ew-foot{display:none;align-items:center;justify-content:space-between;gap:8px;padding:8px 15px;flex:0 0 auto;border-top:1px solid #ffffff18}
 #etopWrappedDialog .ew-foot .ew-small{max-width:60%}
 #etopWrappedDialog .ew-error{display:none;padding:20px;background:#21162e;text-align:center;position:absolute;inset:0;align-content:center}
 #etopWrappedDialog .ew-error.open{display:grid}
 #etopWrappedDialog .ew-error button{margin:5px}
 #etopWrappedEntry{position:fixed;bottom:max(16px,env(safe-area-inset-bottom));right:18px;z-index:4900;background:#291942;color:#e9d5ff;border:1px solid #a855f7;box-shadow:0 6px 30px #0006;font-size:12px}
 #etopWrappedEntry[hidden]{display:none!important}
-@media(max-width:550px){#etopWrappedDialog{max-width:calc(100vw - 12px);width:calc(100vw - 12px);border-radius:18px}#etopWrappedDialog.ew-viewing .ew-viewport{height:calc(100dvh - 126px)}#etopWrappedDialog .ew-head{padding:11px}#etopWrappedDialog .ew-foot{padding:7px 8px}#etopWrappedDialog .ew-foot .ew-small{font-size:10px}#etopWrappedDialog .ew-foot button{font-size:11px;padding:6px 10px}#etopWrappedEntry{bottom:12px;right:12px}}
+@media(max-width:550px){#etopWrappedDialog{max-width:calc(100vw - 12px);width:calc(100vw - 12px);border-radius:18px}#etopWrappedDialog.ew-viewing{height:calc(100dvh - 12px);max-height:calc(100dvh - 12px);width:calc(100vw - 12px)}#etopWrappedDialog.ew-viewing .ew-viewport{height:auto}#etopWrappedDialog .ew-head{padding:11px}#etopWrappedDialog .ew-foot{padding:7px 8px}#etopWrappedDialog .ew-foot .ew-small{font-size:10px}#etopWrappedDialog .ew-foot button{font-size:11px;padding:6px 10px}#etopWrappedEntry{bottom:12px;right:12px}}
 `;
 document.head.appendChild(style);
 const dialog=document.createElement('dialog');dialog.id='etopWrappedDialog';dialog.setAttribute('aria-labelledby','ewTitle');
@@ -69,7 +70,7 @@ function start(){
  if(!current)return; clearTimeout(timer);seen.clear();loaded=false;
  nonce=(window.crypto&&crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));
  dialog.classList.add('ew-viewing');dialog.classList.toggle('ew-wide',current.coord);
- $('ewError').classList.remove('open');progress();$('ewReport').src=BASE+current.file+'#etopWrapped='+encodeURIComponent(nonce);
+ $('ewError').classList.remove('open');progress();$('ewReport').src=BASE+current.file+'?v=20261211-fit02#etopWrapped='+encodeURIComponent(nonce);
  timer=setTimeout(()=>{if(!loaded)$('ewError').classList.add('open')},16000);
 }
 $('ewStart').onclick=start;$('ewRetry').onclick=start;

@@ -86,7 +86,56 @@
   .y26 { background: var(--accent); }
   .yv { font-size: 0.75rem; font-weight: 800; width: 48px; text-align: right; }
 
-:root{--accent:var(--blue)}.yoy-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}.yv{width:65px}.brand{flex-wrap:wrap}.page-cut{font-size:.78rem;color:var(--muted)}.box{min-width:0}.slide{overflow:hidden}.bar-meta span:first-child{overflow-wrap:anywhere}.coord-progress-wrap{margin-bottom:3px}@media(max-width:600px){header{padding:12px}.brand{font-size:1rem}.pres-controls{flex-wrap:wrap}.tabs{padding:10px}.pres-btn{font-size:.73rem}.slide{padding:16px}.tag{font-size:.65rem}}@media print{.pres-controls,.coord-progress-wrap{display:none!important}}</style>
+:root{--accent:var(--blue)}.yoy-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}.yv{width:65px}.brand{flex-wrap:wrap}.page-cut{font-size:.78rem;color:var(--muted)}.box{min-width:0}.slide{overflow:hidden}.bar-meta span:first-child{overflow-wrap:anywhere}.coord-progress-wrap{margin-bottom:3px}@media(max-width:600px){header{padding:12px}.brand{font-size:1rem}.pres-controls{flex-wrap:wrap}.tabs{padding:10px}.pres-btn{font-size:.73rem}.slide{padding:16px}.tag{font-size:.65rem}}@media print{.pres-controls,.coord-progress-wrap{display:none!important}}
+html.ew-embedded,html.ew-embedded body{margin:0!important;padding:0!important;height:100%!important;min-height:0!important;width:100%!important;overflow:hidden!important;display:block!important}
+html.ew-embedded #ewFitStage{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(1);transform-origin:center center;width:calc(100vw - 16px);max-width:1720px;display:flow-root;overflow:visible}
+html.ew-embedded #confetti{position:fixed!important;inset:0!important}
+@media print {html.ew-embedded,html.ew-embedded body{overflow:visible!important;height:auto!important}html.ew-embedded #ewFitStage{position:static!important;transform:none!important;width:100%!important;max-width:none!important}}
+
+html.ew-embedded #ewFitStage>header,html.ew-embedded .tabs,html.ew-embedded .container,html.ew-embedded .coord-progress-wrap{width:100%;max-width:none}
+html.ew-embedded header{padding:8px 14px;gap:8px}
+html.ew-embedded .tabs{padding:6px 12px 3px;gap:5px}
+html.ew-embedded .coord-progress-wrap{padding:0 12px;margin-top:3px}
+html.ew-embedded .container{padding:8px 12px}
+html.ew-embedded .slide{padding:16px;box-shadow:none}
+html.ew-embedded .slide.active{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;align-items:start}
+html.ew-embedded .slide>.kicker,html.ew-embedded .slide>h1,html.ew-embedded .slide>.desc,html.ew-embedded .slide>.kpi-grid,html.ew-embedded .slide>.note,html.ew-embedded .slide>.alert-card{grid-column:1/-1;margin:0}
+html.ew-embedded .slide .kicker{font-size:.72rem}
+html.ew-embedded .slide h1{font-size:clamp(1.55rem,2.4vw,2.15rem);margin:0}
+html.ew-embedded .slide>.desc{font-size:.89rem;max-width:none;margin-bottom:2px}
+html.ew-embedded .kpi-grid{grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px}
+html.ew-embedded .kpi{padding:12px}
+html.ew-embedded .kpi-val{font-size:1.9rem}
+html.ew-embedded .kpi-delta{margin-top:4px;font-size:.71rem}
+html.ew-embedded .slide>.two-col{display:contents}
+html.ew-embedded .box{padding:12px;margin:0;min-width:0}
+html.ew-embedded .box h3{margin-bottom:8px;font-size:.89rem}
+html.ew-embedded .bar-row{margin-bottom:7px}
+html.ew-embedded .bar-meta{font-size:.76rem;line-height:1.2}
+html.ew-embedded .bar-track{height:7px}
+html.ew-embedded .yoy-grid{display:grid;grid-template-columns:1fr;gap:4px}
+html.ew-embedded .yoy-row{padding:6px 8px;margin:0 0 4px}
+html.ew-embedded .yoy-head{font-size:.76rem;margin-bottom:3px}
+html.ew-embedded .yoy-line{margin-bottom:3px}
+html.ew-embedded .insight-card{padding:10px;margin-bottom:7px}
+html.ew-embedded .insight-card h3{font-size:.87rem;margin-bottom:4px}
+html.ew-embedded .insight-card p{font-size:.81rem;line-height:1.38;margin-top:4px}
+html.ew-embedded .table-scroll{overflow:visible!important}
+html.ew-embedded table{font-size:.75rem}
+html.ew-embedded th,html.ew-embedded td{padding:4px 6px;line-height:1.22}
+html.ew-embedded .note{font-size:.73rem;line-height:1.3}
+html.ew-embedded .duo-chart{height:240px}
+html.ew-embedded #tab-2.slide.active{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+html.ew-embedded #tab-4>.insight-card{grid-column:1/-1}
+html.ew-embedded #tab-5>.table-scroll{grid-column:1/-1}
+html.ew-embedded #tab-5 td,html.ew-embedded #tab-5 th{padding:3px 8px;font-size:.76rem}
+html.ew-embedded #tab-6>.box{grid-column:1/-1}
+html.ew-embedded #tab-6 .box ul{columns:2;column-gap:30px}
+html.ew-embedded #tab-6 .box li{margin:4px 0 4px 16px;font-size:.77rem;line-height:1.35;break-inside:avoid}
+html.ew-embedded .nav-footer{margin-top:10px;padding-top:7px}
+html.ew-embedded .nav-btn{padding:7px 14px;font-size:.79rem}
+@media(max-width:850px){html.ew-embedded #ewFitStage{min-width:980px}html.ew-embedded .tab-btn{font-size:.75rem;padding:6px 8px}}
+</style>
 </head>
 <body>
 <header>
@@ -310,6 +359,26 @@ if(x===active)return;active=x;clearTimeout(timer);if(x<0||seen.has(x))return;
 timer=setTimeout(()=>{if(active===x){seen.add(x);emit('visited',x)}},1100)}
 const observer=new MutationObserver(check);document.querySelectorAll('.slide,#splashScreen').forEach(el=>observer.observe(el,{attributes:true,attributeFilter:['class']}));
 emit('ready');check();
+})();
+</script><script>
+(()=>{'use strict';
+if(!new URLSearchParams(location.hash.slice(1)).get('etopWrapped')||parent===window)return;
+document.documentElement.classList.add('ew-embedded');
+const stage=document.createElement('div');stage.id='ewFitStage';
+const nodes=[...document.body.children].filter(x=>x.tagName!=='SCRIPT'&&x.id!=='confetti');
+for(const node of nodes)stage.appendChild(node);
+document.body.appendChild(stage);
+let frame=0;
+function fit(){cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{
+const w=document.documentElement.clientWidth,h=document.documentElement.clientHeight;
+if(!w||!h)return;
+const naturalW=stage.offsetWidth,naturalH=stage.scrollHeight;
+const scale=Math.min(1,(w-12)/Math.max(1,naturalW),(h-12)/Math.max(1,naturalH));
+stage.style.transform='translate(-50%,-50%) scale('+scale+')';
+});}
+new ResizeObserver(fit).observe(stage);
+new MutationObserver(fit).observe(stage,{subtree:true,attributes:true,attributeFilter:['class']});
+window.addEventListener('resize',fit);document.fonts?.ready.then(fit);fit();
 })();
 </script></body>
 </html>
