@@ -1,9 +1,9 @@
 /* ETOP Wrapped 2026 | standalone campaign UI. No student-level data. */
 (()=>{'use strict';
 if(window.ETOPWrapped2026)return;
-window.ETOPWrapped2026={version:'2026-v3-2025-full'};
+window.ETOPWrapped2026={version:'2026-v4-crm'};
 const BASE='https://tutoriaonlinepostgrado.github.io/sitiowebetop/wrapped2026/';
-const CAMPAIGN='etop_wrapped_2026_v3_full';
+const CAMPAIGN='etop_wrapped_2026_v4_crm';
 const TUTORS=new Set(['ALYSON_HERNANDEZ','BARBARA_ROJAS','CARLA_PENA','CONSTANZA_CONTRERAS','CONSUELO_PARGA','DANITZA_JANSEN','FRANCISCA_INDA','HANS_NOVAKOVIC','HECTOR_TAPIA','JAVIERA_ROJAS','KIMBERLY_JORQUERA','MARIA_FERNANDA_GONZALEZ','MARTA_GONZALEZ','NOEMI_PAZ','ORIETTA_CORTES','PAULA_PARDO','SYLVIA_VALENZUELA']);
 const slug=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toUpperCase().replace(/[^A-Z0-9]+/g,'_').replace(/^_|_$/g,'');
 const session=()=>{try{return typeof sesionGlobalETOP==='function'?sesionGlobalETOP():JSON.parse(localStorage.getItem('etop_usuario_sesion')||'null')}catch(_){return null}};
@@ -50,7 +50,7 @@ dialog.innerHTML='<div class="ew-head"><div class="ew-brand">✦ ETOP WRAPPED ·
 const entry=document.createElement('button');entry.id='etopWrappedEntry';entry.type='button';entry.hidden=true;entry.textContent='✦ Mi ETOP Wrapped 2026';
 document.body.append(dialog,entry);
 const $=id=>document.getElementById(id);
-let current=null,required=false,seen=new Set(),nonce='',timer=null,loaded=false,suppressed='',total=7;
+let current=null,required=false,seen=new Set(),nonce='',timer=null,loaded=false,suppressed='',total=8;
 function assigned(){
  const s=session();if(!s||!s.email)return null;
  const code=slug(s.tutor),coord=s.rol==='COORDINACION';
@@ -70,7 +70,7 @@ function start(){
  if(!current)return; clearTimeout(timer);seen.clear();loaded=false;
  nonce=(window.crypto&&crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));
  dialog.classList.add('ew-viewing');dialog.classList.toggle('ew-wide',current.coord);
- $('ewError').classList.remove('open');progress();$('ewReport').src=BASE+current.file+'?v=20261211-fit02#etopWrapped='+encodeURIComponent(nonce);
+ $('ewError').classList.remove('open');progress();$('ewReport').src=BASE+current.file+'?v=20261213-crm01#etopWrapped='+encodeURIComponent(nonce);
  timer=setTimeout(()=>{if(!loaded)$('ewError').classList.add('open')},16000);
 }
 $('ewStart').onclick=start;$('ewRetry').onclick=start;
@@ -93,3 +93,4 @@ function sync(){
 window.addEventListener('storage',sync);window.addEventListener('focus',sync);
 setInterval(sync,850);sync();
 })();
+
