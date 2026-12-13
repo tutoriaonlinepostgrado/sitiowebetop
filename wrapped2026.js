@@ -1,7 +1,7 @@
 /* ETOP Wrapped 2026 | standalone campaign UI. No student-level data. */
 (()=>{'use strict';
 if(window.ETOPWrapped2026)return;
-window.ETOPWrapped2026={version:'2026-v4-crm'};
+window.ETOPWrapped2026={version:'2026-v4-crm-5visits'};
 const BASE='https://tutoriaonlinepostgrado.github.io/sitiowebetop/wrapped2026/';
 const CAMPAIGN='etop_wrapped_2026_v4_crm';
 const TUTORS=new Set(['ALYSON_HERNANDEZ','BARBARA_ROJAS','CARLA_PENA','CONSTANZA_CONTRERAS','CONSUELO_PARGA','DANITZA_JANSEN','FRANCISCA_INDA','HANS_NOVAKOVIC','HECTOR_TAPIA','JAVIERA_ROJAS','KIMBERLY_JORQUERA','MARIA_FERNANDA_GONZALEZ','MARTA_GONZALEZ','NOEMI_PAZ','ORIETTA_CORTES','PAULA_PARDO','SYLVIA_VALENZUELA']);
@@ -10,6 +10,15 @@ const session=()=>{try{return typeof sesionGlobalETOP==='function'?sesionGlobalE
 const read=k=>{try{return localStorage.getItem(k)==='1'}catch(_){return false}};
 const write=k=>{try{localStorage.setItem(k,'1')}catch(_){}};
 const memory=new Set();
+const AUTO_LIMIT=5;
+const autoMemory=new Map();
+const autoKey=x=>x.key+'|auto_visits_v1';
+function autoCount(x){
+ const k=autoKey(x);let n=0;
+ try{n=Number.parseInt(localStorage.getItem(k)||'0',10)||0}catch(_){}
+ return Math.min(AUTO_LIMIT,Math.max(0,n,autoMemory.get(k)||0));
+}
+function recordAuto(x){const k=autoKey(x),n=Math.min(AUTO_LIMIT,autoCount(x)+1);autoMemory.set(k,n);try{localStorage.setItem(k,String(n))}catch(_){}return n;}
 const style=document.createElement('style');
 style.textContent=`
 #etopWrappedDialog{position:fixed;inset:0;margin:auto;border:1px solid #7853b5;border-radius:24px;padding:0;max-width:calc(100vw - 24px);max-height:calc(100dvh - 22px);width:min(550px,calc(100vw - 24px));background:#100d1c;color:white;box-shadow:0 22px 85px #000a;font-family:Segoe UI,system-ui,sans-serif;overflow:hidden;z-index:2147483000}
@@ -65,7 +74,7 @@ function progress(){
  $('ewDone').disabled=required&&seen.size<total;
  $('ewStatus').textContent=seen.size>=total?'¡Recorrido completo! Ya puedes finalizar.':required?'Completa todas las historias para cerrar.':'Puedes cerrar y volver cuando quieras.';
 }
-function open(report){if(dialog.open)return;current=report;$('ewBrand').textContent=report.coord?'✦ ETOP 2026 · NUESTRO AÑO EN CIFRAS':'✦ ETOP 2026 · TU AÑO EN CIFRAS';required=!completed(report);seen.clear();loaded=false;dialog.classList.remove('ew-viewing','ew-wide');$('ewError').classList.remove('open');$('ewTitle').textContent=report.coord?'El año de nuestro equipo merece ser contado.':report.name+', tu año merece ser contado.';$('ewIntro').textContent=report.coord?'Descubre los resultados y desafíos del equipo ETOP, comparados con 2025.':'Cada estudiante, cada curso y cada desafío cuentan. Descubre la historia que construiste este 2026.';$('ewStart').textContent=report.coord?'▶ Ver informe de coordinación':'▶ Descubrir mi año';$('ewCount').textContent='TU HISTORIA';dialog.showModal();$('ewStart').focus();}
+function open(report){if(dialog.open)return false;current=report;$('ewBrand').textContent=report.coord?'✦ ETOP 2026 · NUESTRO AÑO EN CIFRAS':'✦ ETOP 2026 · TU AÑO EN CIFRAS';required=!completed(report);seen.clear();loaded=false;dialog.classList.remove('ew-viewing','ew-wide');$('ewError').classList.remove('open');$('ewTitle').textContent=report.coord?'El año de nuestro equipo merece ser contado.':report.name+', tu año merece ser contado.';$('ewIntro').textContent=report.coord?'Descubre los resultados y desafíos del equipo ETOP, comparados con 2025.':'Cada estudiante, cada curso y cada desafío cuentan. Descubre la historia que construiste este 2026.';$('ewStart').textContent=report.coord?'▶ Ver informe de coordinación':'▶ Descubrir mi año';$('ewCount').textContent='TU HISTORIA';dialog.showModal();$('ewStart').focus();return true;}
 function start(){
  if(!current)return; clearTimeout(timer);seen.clear();loaded=false;
  nonce=(window.crypto&&crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));
@@ -83,12 +92,14 @@ window.addEventListener('message',e=>{
  if(e.data.type==='ready'){loaded=true;clearTimeout(timer);$('ewError').classList.remove('open');}
  if(e.data.type==='visited'&&Number.isInteger(e.data.index)&&e.data.index>=0&&e.data.index<total){seen.add(e.data.index);progress()}
 });
-let lastId='';
+let lastId='',autoShownFor='';
 function sync(){
- const x=assigned();if(!x){entry.hidden=true;if(dialog.open)close();current=null;lastId='';return}
- if(lastId!==x.id){if(dialog.open)close();suppressed='';lastId=x.id}
+ const x=assigned();if(!x){entry.hidden=true;if(dialog.open)close();current=null;lastId='';autoShownFor='';return}
+ if(lastId!==x.id){if(dialog.open)close();suppressed='';autoShownFor='';lastId=x.id}
  entry.hidden=false;entry.textContent=completed(x)?'✦ Revive tu año en cifras 2026':'🎁 Resumen anual ETOP pendiente';
- if(!completed(x)&&suppressed!==x.id&&!dialog.open&&!document.querySelector('.etop-login-overlay.open'))open(x);
+ if(autoShownFor!==x.id&&autoCount(x)<AUTO_LIMIT&&suppressed!==x.id&&!dialog.open&&!document.querySelector('.etop-login-overlay.open')){
+   if(open(x)){autoShownFor=x.id;recordAuto(x)}
+ }
 }
 window.addEventListener('storage',sync);window.addEventListener('focus',sync);
 setInterval(sync,850);sync();
