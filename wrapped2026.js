@@ -46,8 +46,8 @@ style.textContent=`
 `;
 document.head.appendChild(style);
 const dialog=document.createElement('dialog');dialog.id='etopWrappedDialog';dialog.setAttribute('aria-labelledby','ewTitle');
-dialog.innerHTML='<div class="ew-head"><div class="ew-brand">✦ ETOP WRAPPED · 2026</div><span class="ew-count" id="ewCount">TU HISTORIA</span></div><div class="ew-launch"><div class="ew-year">2026</div><div class="ew-brand">TU AÑO · TU HISTORIA · TU IMPACTO</div><h2 id="ewTitle"></h2><p id="ewIntro"></p><button type="button" class="ew-primary" id="ewStart">▶ Descubrir mi año</button><p class="ew-small">Completa el recorrido para cerrar esta comunicación. Puedes avanzar a tu ritmo, con o sin música.</p></div><div class="ew-viewport"><iframe id="ewReport" title="ETOP Wrapped 2026" sandbox="allow-scripts allow-modals" referrerpolicy="no-referrer"></iframe><div class="ew-error" id="ewError"><p>No hemos podido cargar el informe. Tu lectura sigue pendiente.</p><button class="ew-primary" id="ewRetry">Reintentar</button><button class="ew-muted" id="ewWork">Continuar por ahora</button></div></div><div class="ew-foot"><span class="ew-small" id="ewStatus">Visita todas las historias para finalizar.</span><button type="button" class="ew-primary" id="ewDone" disabled>Finalizar y cerrar</button></div>';
-const entry=document.createElement('button');entry.id='etopWrappedEntry';entry.type='button';entry.hidden=true;entry.textContent='✦ Mi ETOP Wrapped 2026';
+dialog.innerHTML='<div class="ew-head"><div class="ew-brand" id="ewBrand">✦ ETOP 2026 · TU AÑO EN CIFRAS</div><span class="ew-count" id="ewCount">TU HISTORIA</span></div><div class="ew-launch"><div class="ew-year">2026</div><div class="ew-brand">TU AÑO · TU HISTORIA · TU IMPACTO</div><h2 id="ewTitle"></h2><p id="ewIntro"></p><button type="button" class="ew-primary" id="ewStart">▶ Descubrir mi año</button><p class="ew-small">Completa el recorrido para cerrar esta comunicación. Puedes avanzar a tu ritmo, con o sin música.</p></div><div class="ew-viewport"><iframe id="ewReport" title="ETOP 2026 · Resumen anual" sandbox="allow-scripts allow-modals" referrerpolicy="no-referrer"></iframe><div class="ew-error" id="ewError"><p>No hemos podido cargar el informe. Tu lectura sigue pendiente.</p><button class="ew-primary" id="ewRetry">Reintentar</button><button class="ew-muted" id="ewWork">Continuar por ahora</button></div></div><div class="ew-foot"><span class="ew-small" id="ewStatus">Visita todas las historias para finalizar.</span><button type="button" class="ew-primary" id="ewDone" disabled>Finalizar y cerrar</button></div>';
+const entry=document.createElement('button');entry.id='etopWrappedEntry';entry.type='button';entry.hidden=true;entry.textContent='✦ Mi año en cifras 2026';
 document.body.append(dialog,entry);
 const $=id=>document.getElementById(id);
 let current=null,required=false,seen=new Set(),nonce='',timer=null,loaded=false,suppressed='',total=8;
@@ -65,12 +65,12 @@ function progress(){
  $('ewDone').disabled=required&&seen.size<total;
  $('ewStatus').textContent=seen.size>=total?'¡Recorrido completo! Ya puedes finalizar.':required?'Completa todas las historias para cerrar.':'Puedes cerrar y volver cuando quieras.';
 }
-function open(report){if(dialog.open)return;current=report;required=!completed(report);seen.clear();loaded=false;dialog.classList.remove('ew-viewing','ew-wide');$('ewError').classList.remove('open');$('ewTitle').textContent=report.coord?'El año de nuestro equipo merece ser contado.':report.name+', tu año merece ser contado.';$('ewIntro').textContent=report.coord?'Descubre los resultados y desafíos del equipo ETOP, comparados con 2025.':'Cada estudiante, cada curso y cada desafío cuentan. Descubre la historia que construiste este 2026.';$('ewStart').textContent=report.coord?'▶ Ver informe de coordinación':'▶ Descubrir mi año';$('ewCount').textContent='TU HISTORIA';dialog.showModal();$('ewStart').focus();}
+function open(report){if(dialog.open)return;current=report;$('ewBrand').textContent=report.coord?'✦ ETOP 2026 · NUESTRO AÑO EN CIFRAS':'✦ ETOP 2026 · TU AÑO EN CIFRAS';required=!completed(report);seen.clear();loaded=false;dialog.classList.remove('ew-viewing','ew-wide');$('ewError').classList.remove('open');$('ewTitle').textContent=report.coord?'El año de nuestro equipo merece ser contado.':report.name+', tu año merece ser contado.';$('ewIntro').textContent=report.coord?'Descubre los resultados y desafíos del equipo ETOP, comparados con 2025.':'Cada estudiante, cada curso y cada desafío cuentan. Descubre la historia que construiste este 2026.';$('ewStart').textContent=report.coord?'▶ Ver informe de coordinación':'▶ Descubrir mi año';$('ewCount').textContent='TU HISTORIA';dialog.showModal();$('ewStart').focus();}
 function start(){
  if(!current)return; clearTimeout(timer);seen.clear();loaded=false;
  nonce=(window.crypto&&crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));
  dialog.classList.add('ew-viewing');dialog.classList.toggle('ew-wide',current.coord);
- $('ewError').classList.remove('open');progress();$('ewReport').src=BASE+current.file+'?v=20261213-crm03#etopWrapped='+encodeURIComponent(nonce);
+ $('ewError').classList.remove('open');progress();$('ewReport').src=BASE+current.file+'?v=20261213-cifras01#etopWrapped='+encodeURIComponent(nonce);
  timer=setTimeout(()=>{if(!loaded)$('ewError').classList.add('open')},16000);
 }
 $('ewStart').onclick=start;$('ewRetry').onclick=start;
@@ -87,10 +87,11 @@ let lastId='';
 function sync(){
  const x=assigned();if(!x){entry.hidden=true;if(dialog.open)close();current=null;lastId='';return}
  if(lastId!==x.id){if(dialog.open)close();suppressed='';lastId=x.id}
- entry.hidden=false;entry.textContent=completed(x)?'✦ Revive tu ETOP Wrapped 2026':'🎁 ETOP Wrapped pendiente';
+ entry.hidden=false;entry.textContent=completed(x)?'✦ Revive tu año en cifras 2026':'🎁 Resumen anual ETOP pendiente';
  if(!completed(x)&&suppressed!==x.id&&!dialog.open&&!document.querySelector('.etop-login-overlay.open'))open(x);
 }
 window.addEventListener('storage',sync);window.addEventListener('focus',sync);
 setInterval(sync,850);sync();
 })();
+
 
