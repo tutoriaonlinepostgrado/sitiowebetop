@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Portal ETOP · Vista directiva</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{font-family:Inter,Segoe UI,Arial,sans-serif;--navy:#142440;--navy2:#1d3153;--line:#d9e2ec;--text:#17243a;--muted:#637388;--bg:#eef3f8;--blue:#1265df;--gold:#f4c400;color:var(--text);background:var(--bg)}
+*{box-sizing:border-box}body{margin:0}button,a{font:inherit}button{cursor:pointer}a{text-decoration:none}button:focus-visible,a:focus-visible{outline:3px solid #f4c400;outline-offset:3px}.app{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100dvh}.sidebar{background:var(--navy);color:#e2eaf4;display:flex;flex-direction:column;padding:15px 10px;position:sticky;top:0;height:100dvh;overflow-y:auto}.brand{display:flex;align-items:center;gap:10px;padding:5px 8px 18px;border-bottom:1px solid #ffffff19}.brand img{width:49px;height:49px;object-fit:contain}.brand strong{font-size:13px;letter-spacing:.02em;display:block;color:#fff}.brand small{font-size:10px;color:#a7bdd9;line-height:1.5}.menu{padding-top:10px;display:flex;flex-direction:column;gap:3px}.category{color:#9fb3ce;font-size:10px;text-transform:uppercase;letter-spacing:.1em;font-weight:700;margin:13px 9px 5px}.nav{background:none;text-align:left;border:0;color:#e0e9f5;display:flex;align-items:center;gap:10px;padding:10px 9px;font-size:12px;font-weight:600;min-height:38px;border-radius:7px;line-height:1.3}.nav span{min-width:17px;text-align:center}.nav:hover,.nav.active{background:#244674;color:#fff}.nav.active{box-shadow:inset 3px 0 #f4c400}.footer{margin-top:auto;padding:14px 8px 4px;border-top:1px solid #ffffff19;color:#a7bdd9;font-size:11px;line-height:1.55}.footer strong{display:block;color:#fff;font-size:13px;margin-bottom:4px}.main{min-width:0;padding:17px;display:flex;flex-direction:column;gap:14px;height:100dvh;overflow:auto}.hero{background:linear-gradient(110deg,#142440,#1d3153 76%,#284776);border-radius:12px;padding:24px 25px;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-shrink:0;box-shadow:0 3px 12px #14244012}.kicker{font-size:10px;font-weight:800;letter-spacing:.12em;color:#f6d66a;text-transform:uppercase;margin-bottom:8px}.hero h1{font-size:clamp(23px,2.7vw,34px);line-height:1.1;margin:0 0 7px;letter-spacing:-.025em}.hero p{margin:0;font-size:13px;color:#d7e4f2;line-height:1.5}.hero .action{white-space:nowrap;color:#fff;border:1px solid #ffffff45;border-radius:8px;padding:10px 13px;font-size:12px;font-weight:700}.main-panel{background:#fff;border:1px solid var(--line);border-radius:12px;display:flex;flex:1;min-height:470px;flex-direction:column;overflow:hidden;box-shadow:0 2px 8px #1424400a}.panel-head{padding:15px 19px;display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);flex-shrink:0}.panel-head h2{font-size:16px;margin:0 0 4px}.panel-head p{font-size:11px;margin:0;color:var(--muted);line-height:1.4}.panel-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.action{font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);color:var(--navy);border-radius:7px;padding:9px 11px;white-space:nowrap}.action:hover{background:#eaf1f9}.hero .action:hover{background:#ffffff13}.report{width:100%;flex:1;border:0;min-height:420px;background:#f8fafc}.notice{font-size:11px;color:var(--muted);line-height:1.5;margin:0 2px;flex-shrink:0}.mobile-toggle{display:none;background:var(--navy);border:0;color:#fff;border-radius:8px;padding:9px 13px;font-size:17px}.mobile-backdrop{display:none}
+@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}.sidebar{display:none;position:fixed;z-index:10;inset:0 auto 0 0;width:260px}.sidebar.open{display:flex}.mobile-backdrop.open{display:block;position:fixed;inset:0;background:#14244088;z-index:9;border:0}.mobile-toggle{display:inline-flex}.main{padding:10px;gap:10px;height:100dvh}.hero{padding:17px;gap:10px;align-items:flex-start}.hero .action{display:none}.hero h1{font-size:23px}.panel-head{padding:12px;align-items:flex-start;flex-wrap:wrap}.main-panel{min-height:500px}.report{min-height:440px}.notice{font-size:10px}.panel-actions{gap:6px}}
+</style>
+</head>
+<body>
+<div class="app">
+<button class="mobile-backdrop" id="backdrop" aria-label="Cerrar menú" type="button"></button>
+<aside class="sidebar" id="sidebar" aria-label="Navegación del portal">
+<div class="brand"><img src="https://res.cloudinary.com/dk53pztfo/image/upload/v1760373349/ETOP_1__03_e5xcw0.png" alt="ETOP"><div><strong>ESPACIO TUTORÍA</strong><small>Gestión Tutorial · ETOP</small></div></div>
+<nav class="menu" id="menu">
+<div class="category">Dirección</div>
+<button type="button" class="nav" data-view="macro"><span>▦</span>Dashboard Macro Facultades</button>
+<button type="button" class="nav" data-view="foco"><span>◎</span>Foco del día</button>
+<button type="button" class="nav" data-view="dashboard"><span>▤</span>Tablero de Gestión</button>
+<button type="button" class="nav" data-view="auditoria"><span>⌕</span>Revisión de seguimiento</button>
+<button type="button" class="nav" data-view="base"><span>▥</span>Base de Coordinación</button>
+<div class="category">Operación diaria</div>
+<button type="button" class="nav" data-view="nomina"><span>☷</span>Nómina Estudiantes</button>
+<button type="button" class="nav" data-view="activos"><span>●</span>Cursos Activos</button>
+<button type="button" class="nav" data-view="cierre"><span>✓</span>Cursos en Cierre</button>
+<button type="button" class="nav" data-view="ficha"><span>♙</span>Ficha del Estudiante</button>
+<button type="button" class="nav" data-view="induccion"><span>↗</span>Reporte de inducción</button>
+<div class="category">Sistemas institucionales</div>
+<button type="button" class="nav" data-view="crm"><span>▣</span>Actividad CRM</button>
+<a class="nav" href="https://saeunab.crm2.dynamics.com/main.aspx?appid=64de11b9-8eee-eb11-94ee-002248376bc5&amp;forceUCI=1&amp;pagetype=entitylist&amp;etn=activitypointer&amp;viewid=ffcc6d10-f832-ee11-bdf4-000d3a88ba42&amp;viewType=4230" target="_blank" rel="noopener noreferrer"><span>↗</span>Dynamics CRM</a>
+<a class="nav" href="https://unabportal365.sharepoint.com/sites/actasynrc/Lists/BASESEMAFORO_20/Todosloselementos.aspx" target="_blank" rel="noopener noreferrer"><span>↗</span>Base de seguimiento · SharePoint</a>
+<div class="category">Portal ETOP</div>
+<a class="nav" href="./index.html"><span>🏠</span>Portal completo y herramientas</a>
+</nav>
+<div class="footer"><strong>Vista directiva</strong>Los servicios conservan los permisos de su cuenta institucional de Microsoft.</div>
+</aside>
+<main class="main">
+<header class="hero">
+<div style="display:flex;align-items:flex-start;gap:12px"><button class="mobile-toggle" id="mobileToggle" type="button" aria-label="Abrir menú" aria-expanded="false">☰</button><div><div class="kicker">Universidad Andrés Bello · ETOP</div><h1>Centro de Control Tutorial</h1><p>Vista general de la gestión académica y del acompañamiento estudiantil.</p></div></div>
+<a class="action" href="./index.html">Portal completo ↗</a>
+</header>
+<section class="main-panel" aria-label="Informe interactivo">
+<div class="panel-head"><div><h2 id="reportTitle">Dashboard Macro Facultades</h2><p id="reportDesc">Panorama de la gestión de las facultades.</p></div><div class="panel-actions"><a id="nativeLink" class="action" target="_blank" rel="noopener noreferrer">Abrir en Power BI ↗</a></div></div>
+<iframe id="reportFrame" class="report" title="Informe institucional Power BI" allowfullscreen="true" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+</section>
+<p class="notice">Acceso directo al portal sin identificación adicional de ETOP. Power BI utiliza la cuenta institucional y puede solicitar inicio de sesión si no está activa.</p>
+</main>
+</div>
+<script>
+/* Vista de presentación, no un mecanismo de autenticación o autorización.
+   Los informes son los mismos informes protegidos del portal ETOP. No se
+   escribe localStorage ni se cambia el perfil, el propietario, los permisos
+   del usuario o la seguridad de filas del modelo semántico. */
+const reportId='66b1fc8c-00c8-44f3-b327-890f57f3c7b8';
+const groupId='308deb6f-aa2f-4c21-b5fb-33b977c17e13';
+const tenantId='8fbed393-d03b-49f8-be79-cd5e1f590fb2';
+const views=Object.freeze({
+macro:{page:'7a41932f4078dbccf8cd',title:'Dashboard Macro Facultades',desc:'Panorama de la gestión de las facultades.'},
+foco:{page:'de9f24e37c97b30710d0',title:'Foco del día',desc:'Indicadores de seguimiento y prioridades operativas.',general:true},
+dashboard:{page:'115c61fa09c5b945abb3',title:'Tablero de Gestión',desc:'Gestión tutorial y seguimiento estudiantil.',general:true},
+auditoria:{page:'19b86ec0a30808099650',title:'Revisión de seguimiento',desc:'Indicadores de revisión y trazabilidad del acompañamiento.'},
+base:{page:'9740492cd2050949826e',title:'Base de Coordinación',desc:'Consulta del informe de coordinación.'},
+nomina:{page:'255c88d86191d22dd1c3',title:'Nómina Estudiantes',desc:'Registros autorizados de estudiantes y cursos.',general:true},
+activos:{page:'9df5f2db687d901b71b9',title:'Cursos Activos',desc:'Cursos en ejecución y su seguimiento.',general:true},
+cierre:{page:'ab4e8f37a94c688a5869',title:'Cursos en Cierre',desc:'Consulta de los cursos en etapa de cierre.',general:true},
+ficha:{page:'0961bca799ff83e065db',title:'Ficha del Estudiante',desc:'Consulta individual conforme a los permisos institucionales.',general:true},
+induccion:{page:'6b02932cfdc934bbad76',title:'Reporte de inducción',desc:'Revisión de los indicadores de inducción.'},
+crm:{page:'70bbc4c63e55c1626e7e',title:'Actividad CRM',desc:'Gestiones recientes del equipo registradas en Dynamics.'}
+});
+const filter="ETOP_Selector_Cartera/Correo eq '__TODAS__'";
+const sidebar=document.getElementById('sidebar'),toggle=document.getElementById('mobileToggle'),backdrop=document.getElementById('backdrop');
+function closeMenu(){sidebar.classList.remove('open');backdrop.classList.remove('open');toggle.setAttribute('aria-expanded','false')}
+toggle.addEventListener('click',()=>{const active=sidebar.classList.toggle('open');backdrop.classList.toggle('open',active);toggle.setAttribute('aria-expanded',String(active))});
+backdrop.addEventListener('click',closeMenu);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
+function show(key,writeHash=true){
+  if(!Object.prototype.hasOwnProperty.call(views,key))key='macro';
+  const v=views[key],embed=new URL('https://app.powerbi.com/reportEmbed');
+  const params={reportId,groupId,ctid:tenantId,autoAuth:'true',pageName:v.page,navContentPaneEnabled:'false',filterPaneEnabled:'true',pageView:'fitToWidth'};
+  for(const [k,val] of Object.entries(params))embed.searchParams.set(k,val);
+  if(v.general)embed.searchParams.set('filter',filter);
+  const native=new URL('https://app.powerbi.com/groups/'+groupId+'/reports/'+reportId+'/'+v.page);
+  native.searchParams.set('ctid',tenantId);
+  if(v.general)native.searchParams.set('filter',filter);
+  document.getElementById('reportFrame').src=embed.toString();
+  document.getElementById('reportFrame').title=v.title+' · Power BI';
+  document.getElementById('reportTitle').textContent=v.title;
+  document.getElementById('reportDesc').textContent=v.desc;
+  document.getElementById('nativeLink').href=native.toString();
+  document.querySelectorAll('[data-view]').forEach(b=>{const active=b.dataset.view===key;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+  if(writeHash)history.replaceState(null,'','#'+key);
+  closeMenu();
+}
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.view)));
+window.addEventListener('hashchange',()=>show(location.hash.slice(1),false));
+show(location.hash.slice(1),false);
+</script>
+</body>
+</html>
