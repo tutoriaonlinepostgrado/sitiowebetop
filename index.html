@@ -5387,6 +5387,7 @@ const ETOP_EMAILS={
 /* Accesos de visualización para Dirección: equivalen a seleccionar el perfil
    local del portal. No autentican Microsoft ni modifican sus permisos/RLS. */
 const ETOP_DIRECCION_PERFILES=Object.freeze({
+  'direccion':{email:'direccion-etop',nombre:'Equipo directivo'},
   'claudia-bascur':{email:'claudia.bascur@unab.cl',nombre:'Claudia'},
   'camila-aguirre':{email:'camila.aguirre@unab.cl',nombre:'Camila'},
   'pamela-vargas':{email:'claudia.vargas@unab.cl',nombre:'Pamela'}
@@ -5396,6 +5397,7 @@ const ETOP_COORDINACION=new Set(['coordinaciontutorial@unab.cl','patricio.collao
 const etopEmailNorm=v=>String(v||'').trim().toLowerCase();
 function etopTutorByEmail(email){const e=etopEmailNorm(email);return Object.keys(ETOP_EMAILS).find(n=>etopEmailNorm(ETOP_EMAILS[n])===e)||''}
 const ETOP_COORD_NOMBRES={
+  'direccion-etop':'Equipo directivo',
   'claudia.bascur@unab.cl':'Claudia',
   'camila.aguirre@unab.cl':'Camila',
   'claudia.vargas@unab.cl':'Pamela',
