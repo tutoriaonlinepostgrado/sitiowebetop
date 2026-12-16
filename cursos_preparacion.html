@@ -318,7 +318,7 @@ html[data-etop-page="preparacion"] .prep-editor-kicker{color:#3d536b}
     function carteraPreparacionETOP(){
       const sesion=globalSession();
       const email=emailNorm(sesion?.email||profileEmail);
-      if(sesion?.rol==='COORDINACION'&&new Set(['claudia.bascur@unab.cl','camila.aguirre@unab.cl','claudia.vargas@unab.cl']).has(email))return '__TODAS__';
+      if(sesion?.rol==='COORDINACION'&&new Set(['direccion-etop','claudia.bascur@unab.cl','camila.aguirre@unab.cl','claudia.vargas@unab.cl']).has(email))return '__TODAS__';
       if(!COORDINACION.has(email))return '';
       if(SUPERADMIN_PREPARACION.has(email)){
         let vista='__MI__';
