@@ -404,11 +404,11 @@ buildStoryBars();
 (()=>{'use strict';
 const n=new URLSearchParams(location.hash.slice(1)).get('etopWrapped');if(!n||window.parent===window)return;
 const campaign='etop_wrapped_2026_v4_crm';const emit=(type,index)=>parent.postMessage({campaign,nonce:n,type,index},'*');
-const seen=new Set();let active=-1,timer=null;
+const seen=new Set();let active=-1;
 function check(){let all=[...document.querySelectorAll('.slide')];let x=all.findIndex(s=>s.classList.contains('active'));
 const splash=document.getElementById('splashScreen');if(splash&&!splash.classList.contains('hidden'))x=-1;
-if(x===active)return;active=x;clearTimeout(timer);if(x<0||seen.has(x))return;
-timer=setTimeout(()=>{if(active===x){seen.add(x);emit('visited',x)}},1100)}
+if(x===active)return;active=x;if(x<0||seen.has(x))return;
+seen.add(x);emit('visited',x)}
 const observer=new MutationObserver(check);document.querySelectorAll('.slide,#splashScreen').forEach(el=>observer.observe(el,{attributes:true,attributeFilter:['class']}));
 emit('ready');check();
 })();
