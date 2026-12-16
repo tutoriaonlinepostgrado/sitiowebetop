@@ -3796,7 +3796,7 @@ function buildURLFiltrada(clave){
   // Compartir el selector inferior con todas las páginas de Power BI de este
   // informe. Las medidas HTML de cada página deben utilizar el contexto de
   // ETOP_Selector_Cartera; la URL por sí sola no reescribe el DAX.
-  if(esSuperadminVistaETOP()){
+  if(aplicaVistaGlobalETOP()){
     fx.push("ETOP_Selector_Cartera/Correo eq '"+sanitizarFiltro(vistaCoordinacionETOP())+"'");
   }
   // En la Ficha del Estudiante solo aplicar RUT; los NRC y demás selecciones
@@ -3881,7 +3881,7 @@ function correoFiltroCarteraETOP(){
   if(sesion?.rol!=='COORDINACION')return '';
   const correo=etopEmailNorm(sesion.email);
   if(!correo)return '';
-  if(!esSuperadminVistaETOP())return correo;
+  if(!aplicaVistaGlobalETOP())return correo;
   const vista=vistaCoordinacionETOP();
   if(vista==='__TODAS__')return '__TODAS__';
   return vista==='__MI__'?correo:etopEmailNorm(vista);
@@ -4507,7 +4507,7 @@ function buildFocoDiaURL(){
     filtros.push(`NRC_TUTOR_ACTUAL/NOMBRE_TUTOR eq '${seguro}'`);
   }
   // Foco del día utiliza el mismo modelo Power BI; no modifica su medida HTML.
-  if(esSuperadminVistaETOP())
+  if(aplicaVistaGlobalETOP())
     filtros.push("ETOP_Selector_Cartera/Correo eq '"+sanitizarFiltro(vistaCoordinacionETOP())+"'");
   return u.toString()+(filtros.length?'&filter='+encodeURIComponent(filtros.join(' and ')):'');
 }
@@ -5384,10 +5384,21 @@ const ETOP_EMAILS={
 'CONSTANZA CONTRERAS':'tutoriaonline56@unab.cl','CARLA PEÑA':'tutoriaonline54@unab.cl','NOEMI PAZ':'tutoriaonline08@unab.cl','ORIETTA CORTES':'tutoriaonline04@unab.cl','HECTOR TAPIA':'tutoriaonline23@unab.cl',
 'CONSUELO PARGA':'tutoriaonline70@unab.cl','FRANCISCA INDA':'tutoriaonline75@unab.cl','JAVIERA ROJAS':'tutoriaonline76@unab.cl','ALYSON HERNANDEZ':'tutoriaonline72@unab.cl','ALVARO ORELLANA':'tutoriaonline86@unab.cl'
 };
+/* Accesos de visualización para Dirección: equivalen a seleccionar el perfil
+   local del portal. No autentican Microsoft ni modifican sus permisos/RLS. */
+const ETOP_DIRECCION_PERFILES=Object.freeze({
+  'claudia-bascur':{email:'claudia.bascur@unab.cl',nombre:'Claudia'},
+  'camila-aguirre':{email:'camila.aguirre@unab.cl',nombre:'Camila'},
+  'pamela-vargas':{email:'claudia.vargas@unab.cl',nombre:'Pamela'}
+});
+const ETOP_DIRECCION_CORREOS=new Set(Object.values(ETOP_DIRECCION_PERFILES).map(p=>p.email));
 const ETOP_COORDINACION=new Set(['coordinaciontutorial@unab.cl','patricio.collao@unab.cl','felipe.garcia@unab.cl','rita.galvez@unab.cl','carolina.monsalve.g@unab.cl','maria.cruz@unab.cl','tutoriaonline16@unab.cl','tutoriaonline47@unab.cl','tutoriaonline36@unab.cl']);
 const etopEmailNorm=v=>String(v||'').trim().toLowerCase();
 function etopTutorByEmail(email){const e=etopEmailNorm(email);return Object.keys(ETOP_EMAILS).find(n=>etopEmailNorm(ETOP_EMAILS[n])===e)||''}
 const ETOP_COORD_NOMBRES={
+  'claudia.bascur@unab.cl':'Claudia',
+  'camila.aguirre@unab.cl':'Camila',
+  'claudia.vargas@unab.cl':'Pamela',
   'patricio.collao@unab.cl':'Patricio',
   'felipe.garcia@unab.cl':'Felipe',
   'rita.galvez@unab.cl':'Rita',
@@ -5404,10 +5415,18 @@ function esSuperadminVistaETOP(){
   const s=sesionGlobalETOP();
   return s?.rol==='COORDINACION'&&ETOP_SUPERADMIN_VISTA.has(etopEmailNorm(s.email));
 }
+function esDireccionVistaETOP(){
+  const s=sesionGlobalETOP();
+  return s?.rol==='COORDINACION'&&ETOP_DIRECCION_CORREOS.has(etopEmailNorm(s.email));
+}
+function aplicaVistaGlobalETOP(){
+  return esSuperadminVistaETOP()||esDireccionVistaETOP();
+}
 function claveVistaCoordinacionETOP(){
   return ETOP_SCOPE_PREFIX+etopEmailNorm(sesionGlobalETOP()?.email);
 }
 function vistaCoordinacionETOP(){
+  if(esDireccionVistaETOP())return '__TODAS__';
   if(!esSuperadminVistaETOP())return '__MI__';
   let v='__MI__';
   try{v=localStorage.getItem(claveVistaCoordinacionETOP())||'__MI__'}catch(_){}
@@ -5543,7 +5562,7 @@ function actualizarSaludoBanner(){
 function abrirSesionETOP(){const o=document.getElementById('etop-login-overlay'),i=document.getElementById('etop-login-email'),s=sesionGlobalETOP();document.getElementById('etop-login-msg').textContent='';i.value=s?.email||localStorage.getItem(ETOP_LEGACY_EMAIL_KEY)||'';o.classList.add('open');setTimeout(()=>i.focus(),50)}
 function cerrarSesionETOP(){if(sesionGlobalETOP())document.getElementById('etop-login-overlay').classList.remove('open')}
 function guardarSesionETOP(){
-  const input=document.getElementById('etop-login-email'),msg=document.getElementById('etop-login-msg'),email=etopEmailNorm(input?.value),tutor=etopTutorByEmail(email),esCoord=ETOP_COORDINACION.has(email);
+  const input=document.getElementById('etop-login-email'),msg=document.getElementById('etop-login-msg'),email=etopEmailNorm(input?.value),tutor=etopTutorByEmail(email),esCoord=ETOP_COORDINACION.has(email)||ETOP_DIRECCION_CORREOS.has(email);
   if(!email){msg.textContent='Ingresa tu correo institucional.';return}
   if(!tutor&&!esCoord){msg.textContent='Este correo no está asociado a un tutor o usuario de coordinación del portal.';return}
   const s={email,tutor:esCoord?'':tutor,rol:esCoord?'COORDINACION':'TUTOR',guardado:new Date().toISOString()};
@@ -5578,10 +5597,28 @@ function actualizarSesionETOPUI(){
 
 document.getElementById('etop-login-email')?.addEventListener('keydown',e=>{if(e.key==='Enter')guardarSesionETOP()});
 
+/* El enlace selecciona el perfil de presentación local, sin solicitar
+   escribir el correo. No verifica identidad ni suplanta una cuenta Microsoft. */
+function perfilDireccionDesdeEnlaceETOP(){
+  const url=new URL(window.location.href);
+  const clave=url.searchParams.get('perfil');
+  if(!clave||!Object.prototype.hasOwnProperty.call(ETOP_DIRECCION_PERFILES,clave))return null;
+  const perfil=ETOP_DIRECCION_PERFILES[clave];
+  const activo=sesionGlobalETOP();
+  if(activo&&etopEmailNorm(activo.email)!==perfil.email)return null;
+  const s={email:perfil.email,tutor:'',rol:'COORDINACION',guardado:new Date().toISOString()};
+  try{
+    localStorage.setItem(ETOP_GLOBAL_SESSION,JSON.stringify(s));
+    localStorage.setItem(ETOP_LEGACY_EMAIL_KEY,perfil.email);
+    url.searchParams.delete('perfil');
+    history.replaceState(history.state,'',url.toString());
+    return s;
+  }catch(_){return null}
+}
 (async function init(){
-  let s=sesionGlobalETOP();
+  let s=perfilDireccionDesdeEnlaceETOP()||sesionGlobalETOP();
   if(!s){
-    const legacy=etopEmailNorm(localStorage.getItem(ETOP_LEGACY_EMAIL_KEY)),tutor=etopTutorByEmail(legacy),esCoord=ETOP_COORDINACION.has(legacy);
+    const legacy=etopEmailNorm(localStorage.getItem(ETOP_LEGACY_EMAIL_KEY)),tutor=etopTutorByEmail(legacy),esCoord=ETOP_COORDINACION.has(legacy)||ETOP_DIRECCION_CORREOS.has(legacy);
     if(legacy&&(tutor||esCoord)){s={email:legacy,tutor:esCoord?'':tutor,rol:esCoord?'COORDINACION':'TUTOR',guardado:new Date().toISOString()};localStorage.setItem(ETOP_GLOBAL_SESSION,JSON.stringify(s))}
   }
   actualizarSesionETOPUI();
