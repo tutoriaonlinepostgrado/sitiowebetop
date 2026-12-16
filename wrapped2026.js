@@ -79,7 +79,7 @@ function start(){
  if(!current)return; clearTimeout(timer);seen.clear();loaded=false;
  nonce=(window.crypto&&crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));
  dialog.classList.add('ew-viewing');dialog.classList.toggle('ew-wide',current.coord);
- $('ewError').classList.remove('open');progress();$('ewReport').src=BASE+current.file+'?v=20261213-cifras01#etopWrapped='+encodeURIComponent(nonce);
+ $('ewError').classList.remove('open');progress();$('ewReport').src=BASE+current.file+'?v=20261216-lectura01#etopWrapped='+encodeURIComponent(nonce);
  timer=setTimeout(()=>{if(!loaded)$('ewError').classList.add('open')},16000);
 }
 $('ewStart').onclick=start;$('ewRetry').onclick=start;
