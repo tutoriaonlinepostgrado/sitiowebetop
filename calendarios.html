@@ -472,7 +472,7 @@
       if(sesion?.rol!=='COORDINACION')return datos;
       const email=String(sesion.email||'').trim().toLowerCase();
       if(!email)return [];
-      if(new Set(['claudia.bascur@unab.cl','camila.aguirre@unab.cl','claudia.vargas@unab.cl']).has(email))return datos;
+      if(new Set(['direccion-etop','claudia.bascur@unab.cl','camila.aguirre@unab.cl','claudia.vargas@unab.cl']).has(email))return datos;
       const superadmins=new Set(['patricio.collao@unab.cl','maria.cruz@unab.cl']);
       const coordinadores=new Set(['coordinaciontutorial@unab.cl','patricio.collao@unab.cl','felipe.garcia@unab.cl','rita.galvez@unab.cl','carolina.monsalve.g@unab.cl','maria.cruz@unab.cl','tutoriaonline16@unab.cl','tutoriaonline47@unab.cl','tutoriaonline36@unab.cl']);
       let cartera=email;
