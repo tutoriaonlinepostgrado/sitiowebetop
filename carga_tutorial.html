@@ -224,6 +224,7 @@ function correoCarteraCargaETOP(){
  if(sesion?.rol!=='COORDINACION')return null;
  const correo=String(sesion.email||'').trim().toLowerCase();
  if(!correo)return '';
+ if(new Set(['claudia.bascur@unab.cl','camila.aguirre@unab.cl','claudia.vargas@unab.cl']).has(correo))return '__TODAS__';
  if(!CARGA_SUPERADMINS_ETOP.has(correo))return correo;
  let vista='__MI__';
  try{vista=localStorage.getItem('etop-vista-coordinacion:'+correo)||'__MI__'}catch(_){}
