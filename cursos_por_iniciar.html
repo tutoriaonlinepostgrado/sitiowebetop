@@ -198,7 +198,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
   function session(){try{return JSON.parse(localStorage.getItem('etop_usuario_sesion')||'null')}catch(_){return null}}
   function scope(){
     const s=session(),who=em(s?.email);
-    if(s?.rol==='COORDINACION'&&new Set(['claudia.bascur@unab.cl','camila.aguirre@unab.cl','claudia.vargas@unab.cl']).has(who))return {key:'__TODAS__',label:'Toda la gestión ETOP',allowed:true};
+    if(s?.rol==='COORDINACION'&&new Set(['direccion-etop','claudia.bascur@unab.cl','camila.aguirre@unab.cl','claudia.vargas@unab.cl']).has(who))return {key:'__TODAS__',label:'Toda la gestión ETOP',allowed:true};
     if(s?.rol!=='COORDINACION'||!coordinadores.has(who))return {key:'SIN_SESION',label:'Solo para coordinación',allowed:false};
     let target=who;
     if(admins.has(who)){
